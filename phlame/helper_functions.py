@@ -154,7 +154,7 @@ class CountsMat():
             if len(self.chr_starts) == 1:
                 position=int(lineinfo[1])
             else:
-                position=int(self.chr_starts[np.where(chromo==self.scaf_names)]) + int(lineinfo[1])
+                position=int(self.chr_starts[np.where(chromo==self.scaf_names)[0][0]]) + int(lineinfo[1])
                 #chr_starts begins at 0
             pidx = np.searchsorted(allpos, position) # index of position on allpos
             

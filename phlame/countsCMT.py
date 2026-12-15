@@ -115,7 +115,7 @@ class CombinePositions():
                 else:
                     if chromo not in self.scaf_names:
                         raise ValueError("Scaffold name in vcf file not found in reference")
-                    position=int(self.chr_starts[np.where(chromo==self.scaf_names)]) + int(position_on_chr)
+                    position=int(self.chr_starts[np.where(chromo==self.scaf_names)[0][0]]) + int(position_on_chr)
                     #self.chr_starts begins at 0
                     
                 alt=lineinfo[4]
@@ -416,7 +416,7 @@ class Pileup2Diversity:
             else:
                 if chromo not in scaf_names:
                     raise ValueError("Scaffold name in pileup file not found in reference")
-                position=int(chr_starts[np.where(chromo==scaf_names)]) + int(lineinfo[1])
+                position=int(chr_starts[np.where(chromo==scaf_names)[0][0]]) + int(lineinfo[1])
                 #chr_starts begins at 0
             
             #ref allele
@@ -537,7 +537,7 @@ class Pileup2Diversity:
                 else:
                     if chromo not in self.scaf_names:
                         raise ValueError("Scaffold name in vcf file not found in reference")
-                    position=int(self.chr_starts[np.where(chromo==self.scaf_names)]) + int(position_on_chr)
+                    position=int(self.chr_starts[np.where(chromo==self.scaf_names)[0][0]]) + int(position_on_chr)
                     #self.chr_starts begins at 0
                     
                 alt=lineinfo[4]
@@ -606,7 +606,7 @@ class Vcf2Quals:
                 else:
                     if chromo not in scaf_names:
                         raise ValueError("Scaffold name in vcf file not found in reference")
-                    position=int(chr_starts[np.where(chromo==scaf_names)]) + int(position_on_chr)
+                    position=int(chr_starts[np.where(chromo==scaf_names)[0][0]]) + int(position_on_chr)
                     #chr_starts begins at 0
                     
                 alt=lineinfo[4]
