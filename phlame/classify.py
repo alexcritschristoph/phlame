@@ -76,6 +76,7 @@ class Classify:
                  perc_burn=0.1,
                  max_positions_to_model=5000,
                  seed=False,
+                 rna=False,
                  verbose=True):
 
         self.__path_to_bam_file = path_to_bam
@@ -95,6 +96,7 @@ class Classify:
         self.perc_burn = perc_burn
         self.max_positions_to_model = max_positions_to_model
         self.seed = seed
+        self.rna = rna
 
         self.mode = mode
 
@@ -337,6 +339,11 @@ class Classify:
     
             cts2model = byclade_cts[0] + byclade_cts[1]
             total2model = byclade_cts[2] + byclade_cts[3]
+
+            if self.rna:
+                # In RNA, a SNP with no reads is an unexpressed gene, not an absent allele.
+                covered = total2model > 0
+                cts2model, total2model = cts2model[covered], total2model[covered]
 
             # To model, a clade must have a nonzero_zero ratio > 0.03 
             # and at least 10 SNPs with nonzero counts

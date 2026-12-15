@@ -100,6 +100,9 @@ if __name__ == '__main__':
                           help='Set random seed for reproducibility.')
     classify_op.add_argument('--verbose', required=False,  action='store_true', default=True,
                             help='Print progress messages.')
+    classify_op.add_argument('--rna', required=False, action='store_true', default=False,
+                            help='RNA mode: ignore clade-specific SNPs with no coverage, '
+                                 'rather than counting them as evidence the allele is absent.')
 
     # Make_classifier arguments
     makedb_op.add_argument('-i', dest='input', type=str, required=True, 
@@ -240,6 +243,7 @@ if __name__ == '__main__':
                                     min_hpd=args.min_hpd,
                                     max_positions_to_model=args.max_positions_to_model,
                                     seed = args.seed,
+                                    rna = args.rna,
                                     verbose = args.verbose)
         
         results.main()
