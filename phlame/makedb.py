@@ -78,9 +78,6 @@ class MakeDB():
         '''
 
         self.CMT = helper.CandidateMutationTable(self.__path_to_cmt)
-        helper.filter_ambiguous(self.CMT,
-                                self.max_frac_ambiguous_position,
-                                self.max_frac_ambiguous_sample)
         
         self.sample_names = helper.rphylip(self.CMT.sample_names)
         
@@ -162,6 +159,14 @@ class MakeDB():
         calls[ maf[is_core_genome] < self.min_maf_for_call ] = 0
         calls[ self.CMT.coverage[is_core_genome] < self.min_cov_for_call] = 0
 
+        pos_keep, sample_keep = helper.filter_ambiguous(
+            calls, self.ingroup_sample_names,
+            self.max_frac_ambiguous_position, self.max_frac_ambiguous_sample)
+        core_idx = np.where(is_core_genome)[0][pos_keep]
+        calls = calls[pos_keep][:, sample_keep]
+        core_pos = core_pos[pos_keep]
+        self.ingroup_sample_names = self.ingroup_sample_names[sample_keep]
+
         # =========================================================================
         # Get csSNPs for every clade
         # =========================================================================
@@ -182,8 +187,8 @@ class MakeDB():
             max_outgroup_bool = ( (np.count_nonzero(self.outgroup, axis=1)/len(self.outgroup[1])) 
                                  >= self.max_outgroup )
 
-            candidate_css[max_outgroup_bool[is_core_genome]] = 0
-            print(f"Removed {np.count_nonzero(max_outgroup_bool[is_core_genome])}/{len(candidate_css)} positions in present >{self.max_outgroup*100}% of outgroup genomes")
+            candidate_css[max_outgroup_bool[core_idx]] = 0
+            print(f"Removed {np.count_nonzero(max_outgroup_bool[core_idx])}/{len(candidate_css)} positions in present >{self.max_outgroup*100}% of outgroup genomes")
 
         # =========================================================================
         #  Remove clades without enough csSNPs

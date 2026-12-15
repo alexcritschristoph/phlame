@@ -288,9 +288,6 @@ class CMT2tree():
         #  Read in input files
         # =========================================================================
         self.CMT = helper.CandidateMutationTable(self.input_cmt_file)
-        helper.filter_ambiguous(self.CMT,
-                                self.max_frac_ambiguous_position,
-                                self.max_frac_ambiguous_sample)
         
         # =========================================================================
         # Filtering
@@ -303,6 +300,15 @@ class CMT2tree():
         self.filter_basecalls()
 
         self.filter_positions()
+
+        pos_idx = np.where(self.pos_filter_bool)[0]
+        pos_keep, self.sample_filter = helper.filter_ambiguous(
+            self.calls[pos_idx], self.sample_names,
+            self.max_frac_ambiguous_position, self.max_frac_ambiguous_sample)
+        keep_idx = pos_idx[pos_keep]
+        self.calls = self.calls[keep_idx]
+        self.pos = self.pos[keep_idx]
+        self.goodpos = self.pos
 
         # =========================================================================
         # Write phylip file
@@ -503,12 +509,13 @@ class CMT2tree():
         
         print("Writing phylip file...")
         
-        # Calls and sample names are already filtered to the same samples
-        calls_for_treei = self.calls
+        # numpy broadcasting of row_array requires np.ix_()
+        # subset calls to samples passing ambiguity filter, otherwise labels are offset
+        calls_for_treei = self.calls[:, self.sample_filter]
         # Convert -10123 to NATCG translation
         calls_for_tree = self.idx2nts(calls_for_treei) 
         
-        self.good_sample_names = self.sample_names
+        self.good_sample_names = self.sample_names[self.sample_filter]
 
         # Add 0,1,2,3 to beginning of sample names for phylip format
         sample_names_4phylip = self.sample_names_phylip(self.good_sample_names)
