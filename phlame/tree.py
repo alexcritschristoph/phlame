@@ -519,7 +519,8 @@ class CMT2tree():
         print("Writing phylip file...")
         
         # numpy broadcasting of row_array requires np.ix_()
-        calls_for_treei = self.calls
+        # subset calls to samples passing breadth filter, otherwise labels are offset
+        calls_for_treei = self.calls[:, self.max_fracNs_bool]
         # Convert -10123 to NATCG translation
         calls_for_tree = self.idx2nts(calls_for_treei) 
         
