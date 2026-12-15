@@ -444,6 +444,37 @@ class CandidateMutationTable():
     # if np.size(self.counts, axis=0) != 8:
     #     print('Transposing counts table...')
     #     self.counts = self.counts.transpose(1,2,0)
+
+
+def subset_cmt(cmt, pos_bool, sample_bool):
+    '''Subset a candidate mutation table to retained positions and samples.'''
+    cmt.sample_names = cmt.sample_names[sample_bool]
+    cmt.pos = cmt.pos[pos_bool]
+    cmt.counts = cmt.counts[:, pos_bool, :][:, :, sample_bool]
+    cmt.quals = cmt.quals[pos_bool, :][:, sample_bool]
+    cmt.indel_counter = cmt.indel_counter[:, pos_bool, :][:, :, sample_bool]
+    cmt.in_outgroup = cmt.in_outgroup[sample_bool]
+    cmt.calc_coverage()
+    cmt.calc_indels_all()
+
+
+def filter_ambiguous(cmt, max_frac_ambiguous_position, max_frac_ambiguous_sample):
+    '''Filter positions then samples by the fraction of ambiguous calls.'''
+    ambiguous = np.sum(cmt.counts, axis=0) == 0
+    pos_ambiguous = np.mean(ambiguous, axis=1)
+    pos_keep = pos_ambiguous <= max_frac_ambiguous_position
+    n_pos_removed = np.count_nonzero(~pos_keep)
+    print(f"Max ambiguous fraction per position: {max_frac_ambiguous_position}")
+    print(f"Removed {n_pos_removed}/{len(pos_keep)} positions with >{max_frac_ambiguous_position} ambiguous samples.")
+    ambiguous = ambiguous[pos_keep]
+    sample_ambiguous = np.mean(ambiguous, axis=0)
+    sample_keep = sample_ambiguous <= max_frac_ambiguous_sample
+    n_samples_removed = np.count_nonzero(~sample_keep)
+    print(f"Max ambiguous fraction per sample: {max_frac_ambiguous_sample}")
+    print(f"Removed {n_samples_removed}/{len(sample_keep)} samples with >{max_frac_ambiguous_sample} ambiguous positions:")
+    for name, frac in zip(cmt.sample_names[~sample_keep], sample_ambiguous[~sample_keep]):
+        print(f"{name}: {frac*100:.1f}%")
+    subset_cmt(cmt, pos_keep, sample_keep)
             
 
 def read_clades_file(path_to_clades_file, uncl_marker):

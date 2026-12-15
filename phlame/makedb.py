@@ -39,7 +39,7 @@ class MakeDB():
                  min_cov_for_call=2,
                  max_qual_for_call=-30,
                  max_frac_ambiguous_position=0.25,
-                 max_frac_ambiguous_sample=0.2,
+                 max_frac_ambiguous_sample=0.30,
                  max_outgroup=0.1,
                  midpoint_root=False
                  ):
@@ -78,8 +78,9 @@ class MakeDB():
         '''
 
         self.CMT = helper.CandidateMutationTable(self.__path_to_cmt)
-        
-        self.CMT.calc_coverage()
+        helper.filter_ambiguous(self.CMT,
+                                self.max_frac_ambiguous_position,
+                                self.max_frac_ambiguous_sample)
         
         self.sample_names = helper.rphylip(self.CMT.sample_names)
         
@@ -90,6 +91,14 @@ class MakeDB():
             self.tree.set_outgroup(midpoint_root)
         
         self.tree.standardize()
+
+        tree_leaves = self.tree.get_leaf_names()
+        sample_in_tree = np.isin(self.sample_names, tree_leaves)
+        if not sample_in_tree.all():
+            print(f"Removed {np.count_nonzero(~sample_in_tree)} samples not in tree:")
+            print('\n'.join(self.sample_names[~sample_in_tree]))
+            helper.subset_cmt(self.CMT, np.ones(len(self.CMT.pos), dtype=bool), sample_in_tree)
+            self.sample_names = self.sample_names[sample_in_tree]
             
     def main(self):
         
@@ -153,26 +162,6 @@ class MakeDB():
         calls[ maf[is_core_genome] < self.min_maf_for_call ] = 0
         calls[ self.CMT.coverage[is_core_genome] < self.min_cov_for_call] = 0
 
-        # Mask positions that have too many ambiguous calls across multiple samples
-        fracNs_bool_position = ( ((calls>0).sum(axis=1)/np.shape(calls)[1]) >= self.max_frac_ambiguous_position )
-        print(f"Number of quality filtered core positions: {np.count_nonzero(fracNs_bool_position)}")
-        if np.count_nonzero(fracNs_bool_position) < 10:
-            raise Warning('After filtering, there are fewer than 10 positions! Consider adjusting your filtering parameters')
-
-        # Mask samples with too many ambiguous allele calls
-        fracNs_bool_sample = ( ((calls>0).sum(axis=0)/len(calls)) >= self.max_frac_ambiguous_sample )
-        
-        if np.count_nonzero(~fracNs_bool_sample) > 0:
-            print('The following samples have too many ambiguous allele calls and will not be considered:')
-            print('\n'.join(self.ingroup_sample_names[~fracNs_bool_sample]))
-
-        if np.count_nonzero(fracNs_bool_sample) < 2:
-            raise Warning('After filtering, there are fewer than 3 samples!')
-
-        # Moving this to inside the unaminous_to_clade function
-        # calls = calls[:,mask_fracNs]
-        # ingroup_sample_names = ingroup_sample_names[mask_fracNs]
-
         # =========================================================================
         # Get csSNPs for every clade
         # =========================================================================
@@ -181,7 +170,7 @@ class MakeDB():
         print('Getting unanimous alleles...')
         unanimous_alleles = unanimous_to_clade(calls, self.ingroup_sample_names,
                                                candidate_clades, candidate_clade_names,
-                                               self.maxn, self.max_frac_ambiguous_sample)
+                                               self.maxn)
 
         print('Getting unique alleles...')
         candidate_css = unique_to_clade(calls, unanimous_alleles, self.ingroup_sample_names,
@@ -424,7 +413,7 @@ class MakeDB():
         return np.array(rename)    
 
         
-def unanimous_to_clade(calls, sample_names, candidate_clades, clade_names, n, max_frac_ambiguous_sample):
+def unanimous_to_clade(calls, sample_names, candidate_clades, clade_names, n):
     '''For a list of clades defined by their daughter genomes, return all alleles
     along genomes that are unanimous to members of an individual clade. Clades can
     be ancestors/children of each other.
@@ -461,27 +450,20 @@ def unanimous_to_clade(calls, sample_names, candidate_clades, clade_names, n, ma
         #maNT matrix containing just genomes belonging to this clade
         clade_calls = calls[:,clade_idx] 
 
-        # Mask samples with too many ambiguous allele calls
-        mask_fracNs = ( ((clade_calls>0).sum(axis=0)/len(clade_calls)) >= max_frac_ambiguous_sample )
-        if np.sum(mask_fracNs) < 2:
-            raise Warning(f"After filtering, Clade {cname} does not have enough genomes to call unanimous alleles!")
-        
-        clade_calls_masked = clade_calls[:,mask_fracNs]
-
         # Pick unanimous alleles
         # Boolean - which ps are above n threshold   
-        n_tol = (np.count_nonzero(clade_calls_masked,axis=1) / clade_calls_masked.shape[1]) >= 1-n
+        n_tol = (np.count_nonzero(clade_calls,axis=1) / clade_calls.shape[1]) >= 1-n
         
         # append a column of ns (0) to every position
-        clade_samples_n = np.append(clade_calls_masked, np.zeros((len(calls),1)), axis=1)
+        clade_samples_n = np.append(clade_calls, np.zeros((len(calls),1)), axis=1)
         # Count number of unique values in each row. 
         # Good ps have 2 unique values: the unanimous allele and N.
         is_unanimous = np.count_nonzero(np.diff(np.sort(clade_samples_n)), axis=1)+1 == 2
         
         # Write to output array
-        unanimous_alleles[:,i] = (n_tol & is_unanimous) * np.max(clade_calls_masked,axis=1)
+        unanimous_alleles[:,i] = (n_tol & is_unanimous) * np.max(clade_calls,axis=1)
         
-        if np.count_nonzero((n_tol & is_unanimous) * np.max(clade_calls_masked,axis=1)) == 0:
+        if np.count_nonzero((n_tol & is_unanimous) * np.max(clade_calls,axis=1)) == 0:
             
             raise Warning(f"Clade {cname} does not have any unanimous alleles!")
             

@@ -148,8 +148,8 @@ if __name__ == '__main__':
                             help='Minimum MAPQ score to make a base call. Default = -30.')
     makedb_op.add_argument('--max_frac_ambiguous_position', type=float, default=0.25, required=False,
                             help='Maximum fraction of ambiguous (N) calls across samples to include a position. Default = 0.25.')
-    makedb_op.add_argument('--max_frac_ambiguous_sample', type=float, default=0.3, required=False,
-                        help='Maximum fraction of ambiguous (N) calls in a sample to include a sample. Default = 0.3.')
+    makedb_op.add_argument('--max_frac_ambiguous_sample', type=float, default=0.30, required=False,
+                        help='Maximum fraction of ambiguous (N) calls in a sample to include a sample. Default = 0.30.')
 
     makedb_op.add_argument('--midpoint', required=False,  action='store_true', default=False,
                             help='Root the input tree at the midpoint. Default = False.')
@@ -182,8 +182,10 @@ if __name__ == '__main__':
                         help='Minimum percent of samples a position must be found in (non-N) to be considered.')
     tree_op.add_argument('--min_cov_position', type=int, default=3, required=False,
                         help='Minimum median coverage of position across samples to include.')
-    tree_op.add_argument('--max_frac_ambiguous_sample', type=float, default=0.3, required=False,
-                        help='Maximum fraction of ambiguous (N) calls to include a sample. Default = 0.3.')
+    tree_op.add_argument('--max_frac_ambiguous_position', type=float, default=0.25, required=False,
+                        help='Maximum fraction of ambiguous (N) calls across samples to include a position. Default = 0.25.')
+    tree_op.add_argument('--max_frac_ambiguous_sample', type=float, default=0.30, required=False,
+                        help='Maximum fraction of ambiguous (N) calls to include a sample. Default = 0.30.')
     tree_op.add_argument('--copynum', type=float, default=2.5, required=False,
                         help='Maximum average copy number to include a position.')
     
@@ -287,6 +289,7 @@ if __name__ == '__main__':
                                 max_qual_for_call=args.qual,
                                 min_presence_core=args.core,
                                 min_median_cov_samples=args.min_cov_position,
+                                max_frac_ambiguous_position=args.max_frac_ambiguous_position,
                                 max_frac_ambiguous_sample=args.max_frac_ambiguous_sample,
                                 max_mean_copynum=args.copynum,
                                 remov_recomb=args.remov_recomb)

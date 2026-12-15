@@ -198,15 +198,17 @@ class CMT2tree():
                  max_qual_for_call=-30,
                  min_presence_core=0.9,
                  min_median_cov_samples=3,
-                 max_frac_ambiguous_pos=0.05,
-                 max_frac_ambiguous_sample=0.3,
+                 max_frac_ambiguous_position=0.25,
+                 max_frac_ambiguous_sample=0.30,
                  max_mean_copynum=2.5,
                  remov_recomb=None):
         
 
+        self.max_frac_ambiguous_position = max_frac_ambiguous_position
+        self.max_frac_ambiguous_sample = max_frac_ambiguous_sample
+
         self.filterby_sample = {\
-                                'min_cov_to_include':float(min_cov_to_include),
-                                'max_frac_ambiguous_pos':float(max_frac_ambiguous_pos)
+                                'min_cov_to_include':float(min_cov_to_include)
                                 }
     
         self.filterby_site_per_sample = {\
@@ -286,6 +288,9 @@ class CMT2tree():
         #  Read in input files
         # =========================================================================
         self.CMT = helper.CandidateMutationTable(self.input_cmt_file)
+        helper.filter_ambiguous(self.CMT,
+                                self.max_frac_ambiguous_position,
+                                self.max_frac_ambiguous_sample)
         
         # =========================================================================
         # Filtering
@@ -298,8 +303,6 @@ class CMT2tree():
         self.filter_basecalls()
 
         self.filter_positions()
-
-        self.filter_samples()
 
         # =========================================================================
         # Write phylip file
@@ -496,35 +499,16 @@ class CMT2tree():
         if n_goodpos < 10:
             raise Exception("Too few positions retained after filtering! Exiting...")
         
-    def filter_samples(self):
-        
-        print('Filtering samples....')
-        
-        # fig = plot_samples_hist(1-(np.count_nonzero(goodcalls, axis=0)/len(goodcalls)),
-        #                         float(filterby_sample['max_frac_ambiguous_pos']))
-        # fig.show()
-
-        self.max_fracNs_bool = ( 1-(np.count_nonzero(self.calls[self.pos_filter_bool], axis=0)/\
-                                    len(self.calls[self.pos_filter_bool])) <= \
-                                self.filterby_sample['max_frac_ambiguous_pos'] )
-            
-        n_goodsamples = np.count_nonzero(self.max_fracNs_bool)
-        
-        print(f"{n_goodsamples}/{len(self.sample_names)} samples passed breadth filtering.")
-        print("The following samples did not pass breadth filtering:")
-        print( self.sample_names[~self.max_fracNs_bool] )
-    
     def write_phylip(self):
         
         print("Writing phylip file...")
         
-        # numpy broadcasting of row_array requires np.ix_()
-        # subset calls to samples passing breadth filter, otherwise labels are offset
-        calls_for_treei = self.calls[:, self.max_fracNs_bool]
+        # Calls and sample names are already filtered to the same samples
+        calls_for_treei = self.calls
         # Convert -10123 to NATCG translation
         calls_for_tree = self.idx2nts(calls_for_treei) 
         
-        self.good_sample_names = self.sample_names[self.max_fracNs_bool]
+        self.good_sample_names = self.sample_names
 
         # Add 0,1,2,3 to beginning of sample names for phylip format
         sample_names_4phylip = self.sample_names_phylip(self.good_sample_names)
