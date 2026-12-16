@@ -79,11 +79,11 @@ if __name__ == '__main__':
     classify_op.add_argument('-r', dest='ref', type=str, required=True,
                             help='Path to reference genome (required, fasta format).')
     classify_op.add_argument('-l', dest='level', type=str, default=False, required=False,
-                          help='Level specification.')
+                          help='Level specification. Default = False.')
     classify_op.add_argument('-o', dest='output', type=str, required=True,
                           help='Path to output frequencies file (required).')
     classify_op.add_argument('-p', dest='outputdata', type=str, default=False, required=False,
-                          help='Path to output data file (required).')
+                          help='Path to output data file (required). Default = False.')
     classify_op.add_argument('-m', choices=['bayesian', 'mle'], required=True,
                              help="Inference algorithm to use. Defaults to 'mle'", default="mle")
     classify_op.add_argument('--max_pi', type=float, default=0.3, required=False,
@@ -97,12 +97,12 @@ if __name__ == '__main__':
     classify_op.add_argument('--max_positions_to_model', type=int, default=5000, required=False,
                           help='Maximum number of informative positions to model per clade. Clades with more positions are randomly subsampled to this number before fitting. Default = 5000.')
     classify_op.add_argument('--seed', type=int, required=False, default=False,
-                          help='Set random seed for reproducibility.')
+                          help='Set random seed for reproducibility. Default = False.')
     classify_op.add_argument('--verbose', required=False,  action='store_true', default=True,
-                            help='Print progress messages.')
+                            help='Print progress messages. Default = True.')
     classify_op.add_argument('--rna', required=False, action='store_true', default=False,
                             help='RNA mode: ignore clade-specific SNPs with no coverage, '
-                                 'rather than counting them as evidence the allele is absent.')
+                                 'rather than counting them as evidence the allele is absent. Default = False.')
 
     # Make_classifier arguments
     makedb_op.add_argument('-i', dest='input', type=str, required=True, 
@@ -118,10 +118,10 @@ if __name__ == '__main__':
                             help='Path to output tree labelled with clade names.')
     
     makedb_op.add_argument('-c', dest='inclades', type=str, required=False, default=False,
-                        help='Path to optional file (newline-separated) listing clades to be manually included in the classifier.')
+                        help='Path to optional file (newline-separated) listing clades to be manually included in the classifier. Default = False.')
 
     makedb_op.add_argument('--outgroup', type=str, default=False, required=False,
-                          help='Specify a comma separated list of samples to be considered outgroups.')
+                          help='Specify a comma separated list of samples to be considered outgroups. Default = False.')
     makedb_op.add_argument('--max_outgroup', type=float, default=0.1, required=False,
                           help='Maximum percent of outgroup samples a position can be found in (non-N) to be considered. Default=0.1')
 
@@ -168,29 +168,29 @@ if __name__ == '__main__':
                           help='Path to existing phylip file (this will just run RaXML).')
     
     tree_op.add_argument('--rescale', required=False,  action='store_true', default=True,
-                         help='Rescale tree branch lengths into numbers of SNVs.')
+                         help='Rescale tree branch lengths into numbers of SNVs. Default = True.')
     
     tree_op.add_argument('--min_cov', type=int, default=10, required=False,
-                        help='Minimum coverage across a position to make a base call.')
+                        help='Minimum coverage across a position to make a base call. Default = 10.')
     tree_op.add_argument('--minAF', type=float, default=0.75, required=False,
-                        help='Minimum allele frequency to make a base call.')
+                        help='Minimum allele frequency to make a base call. Default = 0.75.')
     tree_op.add_argument('--min_strand_cov', type=int, default=2, required=False,
-                        help='Minimum per-strand coverage across a position to make a base call.')
+                        help='Minimum per-strand coverage across a position to make a base call. Default = 2.')
     tree_op.add_argument('--qual', type=int, default=-30, required=False,
-                        help='Minimum MAPQ score to make a base call.')
+                        help='Minimum MAPQ score to make a base call. Default = -30.')
     tree_op.add_argument('--core', type=float, default=0.9, required=False,
-                        help='Minimum percent of samples a position must be found in (non-N) to be considered.')
+                        help='Minimum percent of samples a position must be found in (non-N) to be considered. Default = 0.9.')
     tree_op.add_argument('--min_cov_position', type=int, default=3, required=False,
-                        help='Minimum median coverage of position across samples to include.')
+                        help='Minimum median coverage of position across samples to include. Default = 3.')
     tree_op.add_argument('--max_frac_ambiguous_position', type=float, default=0.25, required=False,
                         help='Maximum fraction of ambiguous (N) calls across samples to include a position. Default = 0.25.')
     tree_op.add_argument('--max_frac_ambiguous_sample', type=float, default=0.30, required=False,
                         help='Maximum fraction of ambiguous (N) calls to include a sample. Default = 0.30.')
     tree_op.add_argument('--copynum', type=float, default=2.5, required=False,
-                        help='Maximum average copy number to include a position.')
+                        help='Maximum average copy number to include a position. Default = 2.5.')
     
     tree_op.add_argument('--remov_recomb', required=False,  action='store_true', default=False,
-                        help='Remove recombination events from the tree.')
+                        help='Remove recombination events from the tree. Default = False.')
     tree_op.add_argument('--outgroup', type=float, default=None, required=False,
                           help='Specify a comma separated list of samples to be considered outgroups; i.e. not included in tree building.')
 
