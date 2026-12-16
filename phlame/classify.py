@@ -8,6 +8,7 @@ Created on Mon Nov  7 13:39:50 2022
 """
 
 #%%
+import math
 import os
 import numpy as np
 import pandas as pd
@@ -784,7 +785,7 @@ class countsCSS_NEW:
                   (n - Y) * np.log(1 - pi) - 
                   (n - Y) * lambda_ + 
                   n * np.mean(counts) * np.log(lambda_) -
-                  np.sum(np.log(np.array([np.math.factorial(int(c)) for c in counts], dtype=float))) )
+                  np.sum(np.log(np.array([math.factorial(int(c)) for c in counts], dtype=float))) )
                   #np.log(np.product(np.array([np.math.factorial(int(c)) for c in counts], dtype='float128'))) )
     
     @staticmethod

@@ -44,7 +44,7 @@ class Tree():
                 
         sample_names = self.rphylip(CMT.sample_names)
 
-        match_bool = np.in1d(sample_names, self.tree_samples)
+        match_bool = np.isin(sample_names, self.tree_samples)
         if np.count_nonzero(match_bool) != len(self.tree_samples):
             raise Exception('At least one sample from tree not found in candidate mutation table!')
 

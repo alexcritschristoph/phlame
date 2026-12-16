@@ -231,7 +231,7 @@ class PlotSample():
 def csSNP_vs_branchlen(tree, csSNPs, clade_names, label):
 
     names_to_exclude = np.array(['C.1','C.2'])
-    exclude_bool = ~np.in1d(clade_names, names_to_exclude)
+    exclude_bool = ~np.isin(clade_names, names_to_exclude)
    
     num_csSNPs = np.zeros(len(clade_names[exclude_bool]))
     branch_lens = np.zeros(len(clade_names[exclude_bool]))
@@ -323,7 +323,7 @@ def callable_dist_from_tips(tree,
         
         dist_from_tips[i] = np.mean(dist)
     
-    cssnps_bool = np.in1d(cand_clade_names,clade_names)
+    cssnps_bool = np.isin(cand_clade_names,clade_names)
     
     plt.hist(dist_from_tips, 
              np.logspace(np.log10(1),np.log10(np.max(dist_from_tips)), 40),
