@@ -25,6 +25,8 @@ $ rm data/skinmg_A.sam
 
 You can run the PHLAME classify step once you have an aligned .bam file of your metagenome sample
 
+An example sample sheet for the Snakemake classify workflow is provided at `example/samples.csv`.
+
 There are several options and parameters that can be set when running `phlame classify`. Two important ones are:
 *   `-m`, which specifies whether PHLAME will run a maximum likelihood or Bayesian algorithm. The Bayesian algorithm takes longer to run but offers more information (see 3. Visualizing classification results). 
 *   `--max-pi`, which defines the divergence limit past which strains in a sample will be considered too distant to be a member of the same clade (the default for this threshold is `0.35`).

@@ -36,8 +36,8 @@ PHLAME is in active development. Please make sure you have the latest version in
 * statsmodels - (tested with v0.13.1)
 * [ete3](https://etetoolkit.org/download/) - (tested with v3.1.2)
 * legacy-cgi - (automatically installed for Python >=3.13)
-* [samtools](https://github.com/samtools/samtools) (>=v1.15)
-* [bcftools](https://github.com/samtools/bcftools) (>=v1.2) 
+* [samtools](https://github.com/samtools/samtools) - (>=v1.15; tested with v1.25)
+* [bcftools](https://github.com/samtools/bcftools) - (>=v1.3; tested with v1.25)
 
 ### Optional
 
@@ -52,7 +52,7 @@ PHLAME uses intraspecies reference databases to profile strain-level diversity o
 
 ## Tutorial
 
-This tutorial uses the small set of files found in `example/` and is made to be run inside the `example/` directory.
+This tutorial uses the small set of files found in `example/` and is made to be run inside the `example/` directory. An example sample sheet for the Snakemake classify workflow is provided at `example/samples.csv`.
 
 [PHLAME manual](docs/manual.md)
 

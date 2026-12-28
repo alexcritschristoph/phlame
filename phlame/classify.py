@@ -98,15 +98,20 @@ class Classify:
         self.max_positions_to_model = max_positions_to_model
         self.seed = seed
         self.rna = rna
+        self.verbose = verbose
 
         self.mode = mode
+
+    def log(self, *args, **kwargs):
+        if self.verbose:
+            print(*args, **kwargs)
 
     def main(self):
         
         # =====================================================================
         #  Load Data
         # =====================================================================
-        print("Reading in file(s)...")
+        self.log("Reading in file(s)...")
 
         self.file_check()
 
@@ -117,7 +122,7 @@ class Classify:
         # =====================================================================
         #  Sort through counts mat to grab just the relevant positions
         # =====================================================================
-        print("Sorting counts information...")
+        self.log("Sorting counts information...")
         
         self.index_counts()
         
@@ -128,7 +133,7 @@ class Classify:
         # =====================================================================
         #  Calculate & Save frequencies
         # =====================================================================
-        print("Modeling counts...")
+        self.log("Modeling counts...")
         
         self.calc_frequencies()
             
@@ -191,7 +196,7 @@ class Classify:
 
         allpos = np.unique(np.sort(cat_pos))
         
-        print(f"{len(allpos)} informative positions found across {len(path_to_cfrs_ls)} classifier(s)")
+        self.log(f"{len(allpos)} informative positions found across {len(path_to_cfrs_ls)} classifier(s)")
         
         chr_pos = helper.p2chrpos(allpos, chr_starts)
         chr_names = np.array([scaf_names[i-1] for i in chr_pos[:,0]])
@@ -231,8 +236,8 @@ class Classify:
             
             self.get_positions(chrpositions_file)
             
-            print("Running samtools mpileup at informative positions...")
-            print(f"samtools mpileup -q30 -x -s -O -d3000 "+ \
+            self.log("Running samtools mpileup at informative positions...")
+            self.log(f"samtools mpileup -q30 -x -s -O -d3000 "+ \
                            f"-l {chrpositions_file} "+ \
                            f"{shlex.quote(self.__ref_file)} "+ \
                            f"{shlex.quote(self.__path_to_bam_file)} > {pileup_file}")
@@ -356,7 +361,7 @@ class Classify:
                     if ratio_nonzero_zero == np.inf:
                         ratio_nonzero_zero = 1.0
                                 
-                print(f"Fit results for clade: {clade_names[c]}")
+                self.log(f"Fit results for clade: {clade_names[c]}")
                 
                 fit = countsCSS_NEW(cts2model,
                                     total2model,
@@ -395,7 +400,7 @@ class Classify:
 
             # Otherwise is zero
             else:
-                print(f"Clade: {clade_names[c]} ",
+                self.log(f"Clade: {clade_names[c]} ",
                       "does not have not enough SNPs to model")
                 # save_chain.append({})
                 save_hpd.append(np.array((-1,-1)))

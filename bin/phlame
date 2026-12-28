@@ -98,8 +98,10 @@ if __name__ == '__main__':
                           help='Maximum number of informative positions to model per clade. Clades with more positions are randomly subsampled to this number before fitting. Default = 5000.')
     classify_op.add_argument('--seed', type=int, required=False, default=False,
                           help='Set random seed for reproducibility. Default = False.')
-    classify_op.add_argument('--verbose', required=False,  action='store_true', default=True,
+    classify_op.add_argument('--verbose', dest='verbose', required=False,  action='store_true', default=True,
                             help='Print progress messages. Default = True.')
+    classify_op.add_argument('--no-verbose', dest='verbose', required=False,  action='store_false',
+                            help='Disable progress messages.')
     classify_op.add_argument('--rna', required=False, action='store_true', default=False,
                             help='RNA mode: ignore clade-specific SNPs with no coverage, '
                                  'rather than counting them as evidence the allele is absent. Default = False.')
@@ -167,8 +169,10 @@ if __name__ == '__main__':
     tree_op.add_argument('-q', dest='inphylip', type=str, required=False, default=None,
                           help='Path to existing phylip file (this will just run RaXML).')
     
-    tree_op.add_argument('--rescale', required=False,  action='store_true', default=True,
+    tree_op.add_argument('--rescale', dest='rescale', required=False,  action='store_true', default=True,
                          help='Rescale tree branch lengths into numbers of SNVs. Default = True.')
+    tree_op.add_argument('--no-rescale', dest='rescale', required=False,  action='store_false',
+                         help='Disable rescaling of tree branch lengths.')
     
     tree_op.add_argument('--min_cov', type=int, default=10, required=False,
                         help='Minimum coverage across a position to make a base call. Default = 10.')

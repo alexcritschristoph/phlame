@@ -57,7 +57,7 @@ For each aligned .sam file, we use samtools/bcftools to extract just our mutatio
 
 Installing samtools and bcftools:
 ```
-$ conda install -c bioconda samtools bcftools
+$ conda install -c bioconda 'samtools>=1.15' 'bcftools>=1.3'
 ```
 
 First, we use samtools to convert the .sam file to a .bam file (a compressed file format for alignment data)
