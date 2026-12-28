@@ -10,7 +10,7 @@ setup(
     author_email='equ@mit.edu',
     license='MIT',
     scripts=['bin/phlame'],
-    python_requires='>=3.8, <3.13',
+    python_requires='>=3.8',
     install_requires=[
     'numpy',
     'pandas',
@@ -19,6 +19,8 @@ setup(
     'ete3',
     'statsmodels',
     'pytest',
+    'six',
+    'legacy-cgi; python_version >= "3.13"',
     ],
 
 )

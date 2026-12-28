@@ -27,7 +27,7 @@ conda install -c bioconda phlame
 PHLAME is in active development. Please make sure you have the latest version installed before running.
 
 ## Dependencies
-* python >=3.8, <3.13
+* python >=3.8
 * numpy - (tested with v1.20.3)
 * matplotlib - (tested with v3.4.2)
 * pandas - (tested with v1.2.5)
@@ -35,6 +35,7 @@ PHLAME is in active development. Please make sure you have the latest version in
 * scipy - (tested with v1.6.2)
 * statsmodels - (tested with v0.13.1)
 * [ete3](https://etetoolkit.org/download/) - (tested with v3.1.2)
+* legacy-cgi - (automatically installed for Python >=3.13)
 * [samtools](https://github.com/samtools/samtools) (>=v1.15)
 * [bcftools](https://github.com/samtools/bcftools) (>=v1.2) 
 
