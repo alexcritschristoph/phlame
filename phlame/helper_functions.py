@@ -46,8 +46,7 @@ class FrequenciesData():
             self.chain = fit_info_dct['chain']
             self.prob = fit_info_dct['prob']
 
-            if 'mode' in fit_info_dct.keys():
-                self.mode = fit_info_dct['mode']
+            self.mode = fit_info_dct.get('mode', 'mle')
 
 
 # class CountsMat():
