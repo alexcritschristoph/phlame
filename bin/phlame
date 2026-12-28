@@ -84,7 +84,7 @@ if __name__ == '__main__':
                           help='Path to output frequencies file (required).')
     classify_op.add_argument('-p', dest='outputdata', type=str, default=False, required=False,
                           help='Path to output data file (required). Default = False.')
-    classify_op.add_argument('-m', choices=['bayesian', 'mle'], required=True,
+    classify_op.add_argument('-m', choices=['bayesian', 'mle'], required=False,
                              help="Inference algorithm to use. Defaults to 'mle'", default="mle")
     classify_op.add_argument('--max_pi', type=float, default=0.3, required=False,
                           help='Maximum Divergence to count a lineage as present. Default = 0.3.')
