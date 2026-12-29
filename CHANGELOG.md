@@ -1,4 +1,17 @@
 
+## [1.2.0] - 2026-12-28
+- Added `--rna` mode to `phlame classify` to ignore clade-specific SNPs with zero coverage instead of treating them as absent alleles
+- Added ambiguity filtering to `phlame tree` and `phlame makedb` with `--max_frac_ambiguous_position` (default 0.25) and `--max_frac_ambiguous_sample` (default 0.30), filtering positions before samples and reporting removed positions and samples
+- Removed the per-clade sample ambiguity filter from `phlame makedb` and restricted the database sample set to the tree leaves
+- Fixed the sample-label offset bug when samples are filtered before writing the phylip alignment
+- Fixed `--min_hpd` to accept floating-point values
+- Fixed NumPy scalar conversion and NumPy 2 compatibility issues
+- Removed the Python `<3.13` restriction and added `six` and `legacy-cgi` dependencies for newer Python and ete3 compatibility
+- Switched `classify -m` to be optional with default `mle`, added `--no-verbose` and `--no-rescale` paired flags, made `--verbose` control classify progress output, and documented existing CLI defaults in help
+- Moved the example `samples.csv` to `example/` and removed hardcoded paths
+- Removed the unfinished `transcript.py` module
+- Defaulted older `.data` files without a `mode` field to `mle` when plotting
+
 ## [1.1.0] - 2024-07-16
 - Some big bugfixes
 - phlame classify now errors out properly if it can't find the bam file
