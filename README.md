@@ -11,7 +11,15 @@ Link to preprint is [here](https://www.biorxiv.org/content/10.1101/2025.02.07.63
 
 The data used in the manuscript is available [here](https://zenodo.org/records/15226099).
 
-Pre-built reference databases are available in `classifiers/`
+Pre-built reference databases are available in `classifiers/`.
+
+## Available classifiers
+
+| Species | Reference genome | Assembly accession | Sequence accession | Classifier folder |
+|---|---|---|---|---|
+| *Staphylococcus epidermidis* ATCC 12228 | SepidermidisATCC12228 | [GCF_000007645.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000007645.1/) | [NC_004461.1](https://www.ncbi.nlm.nih.gov/nuccore/NC_004461.1) | [classifiers/Staphylococcus_epidermidis/](classifiers/Staphylococcus_epidermidis/) |
+| *Escherichia coli* str. K-12 substr. MG1655 | Ecoli_ASM584 | [GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) | [NC_000913.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.3) | [classifiers/E_coli/](classifiers/E_coli/) |
+| *Cutibacterium acnes* (formerly *Propionibacterium acnes*) C1 | Pacnes_C1 | — | [NC_018707.1](https://www.ncbi.nlm.nih.gov/nuccore/NC_018707.1) | [classifiers/Cutibacterium_acnes/](classifiers/Cutibacterium_acnes/) |
 
 ## Installation
 
