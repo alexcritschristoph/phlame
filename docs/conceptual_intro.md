@@ -25,10 +25,3 @@ At low sequencing depths, it is hard to distringuish the clade-specific SNVs tha
 <img src="posteriors.png" width="500">
 
 At higher sequencing depths, the proportion of clade-specific SNVs that are truly missing is more obvious, and this is reflected in a probability distribution that places more probability around a specific value (more confident). At lower sequencing depths, the reverse is true and this is reflected as a more spread-out probability distribution.
-
-Divergence is 
-
-
-## Classifying metagenomic samples
-
-An important feature of PHLAME is that 
